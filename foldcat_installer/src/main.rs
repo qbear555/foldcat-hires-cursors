@@ -78,7 +78,7 @@ const ARROW_ANIM_88: &[u8] = include_bytes!("../assets/arrow_anim_88.bin");
 const ARROW_ANIM_88: &[u8] = include_bytes!("../assets_small/arrow_anim_88.bin");
 const ANIM_SIZE: i32 = 88;
 const ANIM_FRAME_BYTES: usize = (ANIM_SIZE as usize) * (ANIM_SIZE as usize) * 4;
-const ANIM_DELAYS_MS: [u32; 4] = [1420, 167, 200, 133]; // matches Arrow.ani rate=[85, 10, 12, 8] / 60s
+const ANIM_DELAYS_MS: [u32; 12] = [1200, 67, 67, 67, 83, 117, 83, 67, 67, 67, 67, 250]; // matches Arrow.ani 12-frame smooth cycle
 
 // ===================== Minimal Win32 FFI =====================
 type HWND = *mut c_void;
@@ -744,7 +744,7 @@ fn paint_preview_grid(hdc: HDC, x: i32, y: i32, dw: i32, dh: i32) {
 }
 
 fn paint_anim_frame(hdc: HDC, x: i32, y: i32, dw: i32, dh: i32, frame_idx: usize) {
-    let idx = frame_idx % 4;
+    let idx = frame_idx % ANIM_DELAYS_MS.len();
     let start = idx * ANIM_FRAME_BYTES;
     if start + ANIM_FRAME_BYTES > ARROW_ANIM_88.len() {
         return;
@@ -866,7 +866,7 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: usize, lparam: 
             );
             make_child(
                 hwnd, hinst, "STATIC",
-                "內嵌 15 款 128×128 動態 .ani 游標  •  支援深淺底色  •  免管理員權限",
+                "內嵌 15 款 256×256 最高畫質流暢動態 .ani 游標  •  免管理員權限",
                 SS_LEFT, s(124), s(60), s(470), s(22), 203, font_body,
             );
             make_child(
@@ -924,7 +924,7 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: usize, lparam: 
                 let next = G_STATE.with(|cell| {
                     let mut guard = cell.borrow_mut();
                     guard.as_mut().map(|st| {
-                        st.anim_frame = (st.anim_frame + 1) % 4;
+                        st.anim_frame = (st.anim_frame + 1) % ANIM_DELAYS_MS.len();
                         (st.dpi, st.anim_frame)
                     })
                 });

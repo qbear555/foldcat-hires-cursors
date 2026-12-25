@@ -4,8 +4,8 @@
 1 24 "app.manifest"
 
 1 VERSIONINFO
-FILEVERSION 1,2,0,0
-PRODUCTVERSION 1,2,0,0
+FILEVERSION 2,0,0,0
+PRODUCTVERSION 2,0,0,0
 FILEOS 0x40004L
 FILETYPE 0x1L
 BEGIN
@@ -14,11 +14,11 @@ BEGIN
     BLOCK "040404B0"
     BEGIN
       VALUE "FileDescription", "摺耳貓 高解析度動態滑鼠游標安裝器"
-      VALUE "FileVersion", "1.2.0.0"
+      VALUE "FileVersion", "2.0.0.0"
       VALUE "InternalName", "FoldCat_Cursors"
       VALUE "OriginalFilename", "FoldCat_Cursors.exe"
       VALUE "ProductName", "FoldCat High-Res Animated Cursors"
-      VALUE "ProductVersion", "1.2.0.0"
+      VALUE "ProductVersion", "2.0.0.0"
     END
   END
   BLOCK "VarFileInfo"

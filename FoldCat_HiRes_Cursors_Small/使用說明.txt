@@ -2,7 +2,7 @@
 ==================================================
 
 來源圖檔：fisheye_foldcat_collage_9x16_cartoon.jpg（原專案資料夾內保留未動）
-規格：15 個 Windows 動態游標 (.ani)，128×128 32-bit BGRA 未壓縮高解析度，已通過 LoadCursorFromFileW 載入測試
+規格：15 個 Windows 動態游標 (.ani)，256×256 無損 RGBA PNG 最高解析度，每款 10–12 幀（共 160 幀，15–20 fps 平滑動畫），已通過 LoadCursorFromFileW 與 DrawIconEx 驗證
 預覽圖：preview.png（含深色 / 淺色背景、紅圈熱點標記，以及 64px / 32px 縮放效果）
 
 【方式一：免系統管理員一鍵安裝（推薦）】
