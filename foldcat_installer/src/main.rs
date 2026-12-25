@@ -8,10 +8,28 @@ use std::path::{Path, PathBuf};
 use std::ptr::{null, null_mut};
 
 // ===================== Embedded Assets =====================
+#[cfg(not(feature = "small"))]
 const SCHEME_NAME: &str = "摺耳貓 (高解析度)";
+#[cfg(feature = "small")]
+const SCHEME_NAME: &str = "摺耳貓 小頭版 (高解析度)";
+
+#[cfg(not(feature = "small"))]
 const SUBDIR_NAME: &str = "FoldCatHiRes";
+#[cfg(feature = "small")]
+const SUBDIR_NAME: &str = "FoldCatHiRes_Small";
+
+#[cfg(not(feature = "small"))]
+const EXTRACT_DIR_NAME: &str = "FoldCat_HiRes_Cursors";
+#[cfg(feature = "small")]
+const EXTRACT_DIR_NAME: &str = "FoldCat_HiRes_Cursors_Small";
+
+#[cfg(not(feature = "small"))]
+const APP_TITLE: &str = "摺耳貓 高解析度動態滑鼠游標";
+#[cfg(feature = "small")]
+const APP_TITLE: &str = "摺耳貓 小頭版 高解析度動態滑鼠游標";
 
 // Order strictly matches Windows HKCU\Control Panel\Cursors\Schemes
+#[cfg(not(feature = "small"))]
 const CURSORS: &[(&str, &str, &[u8])] = &[
     ("Arrow",       "Arrow.ani",       include_bytes!("../../FoldCat_HiRes_Cursors/Arrow.ani")),
     ("Help",        "Help.ani",        include_bytes!("../../FoldCat_HiRes_Cursors/Help.ani")),
@@ -30,8 +48,34 @@ const CURSORS: &[(&str, &str, &[u8])] = &[
     ("Hand",        "Hand.ani",        include_bytes!("../../FoldCat_HiRes_Cursors/Hand.ani")),
 ];
 
+#[cfg(feature = "small")]
+const CURSORS: &[(&str, &str, &[u8])] = &[
+    ("Arrow",       "Arrow.ani",       include_bytes!("../../FoldCat_HiRes_Cursors_Small/Arrow.ani")),
+    ("Help",        "Help.ani",        include_bytes!("../../FoldCat_HiRes_Cursors_Small/Help.ani")),
+    ("AppStarting", "AppStarting.ani", include_bytes!("../../FoldCat_HiRes_Cursors_Small/AppStarting.ani")),
+    ("Wait",        "Wait.ani",        include_bytes!("../../FoldCat_HiRes_Cursors_Small/Wait.ani")),
+    ("Crosshair",   "Cross.ani",       include_bytes!("../../FoldCat_HiRes_Cursors_Small/Cross.ani")),
+    ("IBeam",       "IBeam.ani",       include_bytes!("../../FoldCat_HiRes_Cursors_Small/IBeam.ani")),
+    ("NWPen",       "Handwriting.ani", include_bytes!("../../FoldCat_HiRes_Cursors_Small/Handwriting.ani")),
+    ("No",          "NO.ani",          include_bytes!("../../FoldCat_HiRes_Cursors_Small/NO.ani")),
+    ("SizeNS",      "SizeNS.ani",      include_bytes!("../../FoldCat_HiRes_Cursors_Small/SizeNS.ani")),
+    ("SizeWE",      "SizeWE.ani",      include_bytes!("../../FoldCat_HiRes_Cursors_Small/SizeWE.ani")),
+    ("SizeNWSE",    "SizeNWSE.ani",    include_bytes!("../../FoldCat_HiRes_Cursors_Small/SizeNWSE.ani")),
+    ("SizeNESW",    "SizeNESW.ani",    include_bytes!("../../FoldCat_HiRes_Cursors_Small/SizeNESW.ani")),
+    ("SizeAll",     "SizeAll.ani",     include_bytes!("../../FoldCat_HiRes_Cursors_Small/SizeAll.ani")),
+    ("UpArrow",     "UpArrow.ani",     include_bytes!("../../FoldCat_HiRes_Cursors_Small/UpArrow.ani")),
+    ("Hand",        "Hand.ani",        include_bytes!("../../FoldCat_HiRes_Cursors_Small/Hand.ani")),
+];
+
+#[cfg(not(feature = "small"))]
 const PREVIEW_GRID_BMP: &[u8] = include_bytes!("../assets/preview_grid.bmp");
+#[cfg(feature = "small")]
+const PREVIEW_GRID_BMP: &[u8] = include_bytes!("../assets_small/preview_grid.bmp");
+
+#[cfg(not(feature = "small"))]
 const ARROW_ANIM_88: &[u8] = include_bytes!("../assets/arrow_anim_88.bin");
+#[cfg(feature = "small")]
+const ARROW_ANIM_88: &[u8] = include_bytes!("../assets_small/arrow_anim_88.bin");
 const ANIM_SIZE: i32 = 88;
 const ANIM_FRAME_BYTES: usize = (ANIM_SIZE as usize) * (ANIM_SIZE as usize) * 4;
 const ANIM_DELAYS_MS: [u32; 4] = [1420, 167, 200, 133]; // matches Arrow.ani rate=[85, 10, 12, 8] / 60s
@@ -629,7 +673,7 @@ fn pick_folder(hwnd: HWND) -> Option<PathBuf> {
 
 fn msgbox(hwnd: HWND, text: &str, flags: u32) -> i32 {
     let wt = to_wide(text);
-    let wc = to_wide("摺耳貓 高解析度動態滑鼠游標");
+    let wc = to_wide(APP_TITLE);
     unsafe { MessageBoxW(hwnd, wt.as_ptr(), wc.as_ptr(), flags) }
 }
 
@@ -817,7 +861,7 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: usize, lparam: 
             let s = |v: i32| scale(v, dpi);
 
             make_child(
-                hwnd, hinst, "STATIC", "摺耳貓 高解析度動態滑鼠游標",
+                hwnd, hinst, "STATIC", APP_TITLE,
                 SS_LEFT, s(124), s(26), s(470), s(30), 202, font_title,
             );
             make_child(
@@ -969,7 +1013,7 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: usize, lparam: 
                 },
                 ID_BTN_EXTRACT => {
                     if let Some(folder) = pick_folder(hwnd) {
-                        let target = folder.join("FoldCat_HiRes_Cursors");
+                        let target = folder.join(EXTRACT_DIR_NAME);
                         match extract_to_dir(&target) {
                             Ok(()) => {
                                 set_status(hwnd, &format!("已解壓縮 15 個 .ani 至 {}", target.display()));
@@ -994,7 +1038,10 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: usize, lparam: 
                 ID_BTN_UNINSTALL => {
                     let ans = msgbox(
                         hwnd,
-                        "確定要還原 Windows 預設游標，並刪除 %LOCALAPPDATA%\\Cursors\\FoldCatHiRes 資料夾嗎？",
+                        &format!(
+                            "確定要還原 Windows 預設游標，並刪除 %LOCALAPPDATA%\\Cursors\\{} 資料夾嗎？",
+                            SUBDIR_NAME
+                        ),
                         MB_YESNO | MB_ICONWARNING,
                     );
                     if ans == IDYES {
@@ -1076,7 +1123,7 @@ fn run_gui() -> i32 {
         let x = (GetSystemMetrics(SM_CXSCREEN) - w) / 2;
         let y = (GetSystemMetrics(SM_CYSCREEN) - h) / 2;
 
-        let title = to_wide("摺耳貓 高解析度動態滑鼠游標安裝器");
+        let title = to_wide(&format!("{}安裝器", APP_TITLE));
         let hwnd = CreateWindowExW(
             0,
             cls_name.as_ptr(),

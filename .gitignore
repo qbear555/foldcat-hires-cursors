@@ -6,6 +6,7 @@ foldcat_installer/target/
 
 # 發行版執行檔改由 GitHub Releases 提供下載
 FoldCat_Cursors.exe
+FoldCat_Cursors_Small.exe
 
 # 系統雜項
 Thumbs.db

@@ -1,29 +1,43 @@
 # 摺耳貓高解析度動態滑鼠游標（FoldCat HiRes Cursors）
 
-一套以可愛摺耳貓表情製作的 **15 款 `128×128` Windows 高解析度動態滑鼠游標（`.ani`）**，保留清晰的高對比向量箭頭與指示符號，並搭配使用 **Rust（零外部套件、純 Win32 API）**編譯的單檔圖形介面安裝器。
+一套以可愛摺耳貓表情製作的 **15 款 `128×128` Windows 高解析度動態滑鼠游標（`.ani`）**，提供 **大頭重疊版** 與 **小頭錯開版** 兩種比例（兩者可同時安裝並在 Windows「指標」設定中自由切換），搭配使用 **Rust（零外部套件、純 Win32 API）**編譯的單檔圖形介面安裝器。
 
-![摺耳貓 15 款高解析度動態滑鼠游標預覽](FoldCat_HiRes_Cursors/preview.gif)
+---
+
+## 雙版本預覽
+
+### 1. 大頭重疊版（`FoldCat_Cursors.exe` / `FoldCat_HiRes_Cursors/`）
+箭頭與指示符號自然重疊於額頭／耳緣，貓咪頭像幾乎滿版（`Arrow.ani` 頭像寬度 `472 px` / `512 px`），小尺寸最醒目。
+
+![大頭重疊版動態預覽](FoldCat_HiRes_Cursors/preview.gif)
+
+### 2. 小頭錯開版（`FoldCat_Cursors_Small.exe` / `FoldCat_HiRes_Cursors_Small/`）
+箭頭與貓頭稍微錯開（`Arrow.ani` 頭像寬度 `382 px` / `512 px`），保留更多完整箭頭輪廓。
+
+![小頭錯開版動態預覽](FoldCat_HiRes_Cursors_Small/preview.gif)
 
 ---
 
 ## 快速下載與安裝
 
 ### 方式一：單檔圖形介面安裝器（推薦，免管理員權限）
-1. 前往 [Releases 最新版本](https://github.com/qbear555/foldcat-hires-cursors/releases/latest) 下載 **`FoldCat_Cursors.exe`**。
+1. 前往 [Releases 最新版本](https://github.com/qbear555/foldcat-hires-cursors/releases/latest) 下載：
+   - 大頭重疊版：**`FoldCat_Cursors.exe`**（安裝至 `%LOCALAPPDATA%\Cursors\FoldCatHiRes\`，配置名稱：`摺耳貓 (高解析度)`）
+   - 小頭錯開版：**`FoldCat_Cursors_Small.exe`**（安裝至 `%LOCALAPPDATA%\Cursors\FoldCatHiRes_Small\`，配置名稱：`摺耳貓 小頭版 (高解析度)`）
 2. 雙擊執行，視窗內會即時播放 `Arrow.ani` 動畫並顯示全部 15 款游標預覽。
-3. 點擊 **「安裝並套用游標」**，程式會將內嵌的 15 個 `.ani` 寫入 `%LOCALAPPDATA%\Cursors\FoldCatHiRes\`、註冊並套用「摺耳貓 (高解析度)」游標配置，立即生效。
-4. 想復原時點擊 **「還原 Windows 預設」**，或點擊 **「解除安裝並刪除已複製的游標檔」** 完整清除。
+3. 點擊 **「安裝並套用游標」**，立即生效；兩版本可同時安裝，隨時在「控制台 → 滑鼠 → 指標」切換。
+4. 想復原時點擊 **「還原 Windows 預設」**，或點擊 **「解除安裝並刪除已複製的游標檔」** 完整清除該版本。
 
 > 執行檔也支援命令列參數：`--install`、`--restore`、`--extract <資料夾>`。
 
 ### 方式二：PowerShell 腳本（免管理員權限）
-1. 取得或解壓本倉庫，進入 `FoldCat_HiRes_Cursors/`。
+1. 取得或解壓本倉庫，進入 `FoldCat_HiRes_Cursors/` 或 `FoldCat_HiRes_Cursors_Small/`。
 2. 右鍵點擊 **`安裝游標.ps1`** →「使用 PowerShell 執行」。
 3. 還原時執行 **`還原預設游標.ps1`**。
 
 ### 方式三：傳統 INF 安裝（需系統管理員權限）
-1. 在 `FoldCat_HiRes_Cursors/Setup.inf` 上按右鍵 →「安裝」。
-2. 前往「控制台 → 滑鼠 → 指標」，選擇「摺耳貓 (高解析度)」後套用。
+1. 在對應資料夾的 `Setup.inf` 上按右鍵 →「安裝」。
+2. 前往「控制台 → 滑鼠 → 指標」，選擇「摺耳貓 (高解析度)」或「摺耳貓 小頭版 (高解析度)」後套用。
 
 ### 調整游標大小
 前往 Windows 10 / 11 **「設定 → 協助工具 → 滑鼠指標與觸控 → 大小」** 調整滑桿；游標內部採用 `128×128` 未壓縮 32-bit BGRA 圖素，縮放後依然清晰。
@@ -32,7 +46,9 @@
 
 ## 靜態對比預覽（深／淺底色 + 熱點與 `64px` / `32px` 縮放）
 
-![靜態對比預覽](FoldCat_HiRes_Cursors/preview.png)
+| 大頭重疊版 | 小頭錯開版 |
+| --- | --- |
+| ![大頭版靜態預覽](FoldCat_HiRes_Cursors/preview.png) | ![小頭版靜態預覽](FoldCat_HiRes_Cursors_Small/preview.png) |
 
 ---
 
@@ -63,18 +79,13 @@
 ```text
 .
 ├── fisheye_foldcat_collage_9x16_cartoon.jpg   # 原始摺耳貓表情素材圖
-├── FoldCat_HiRes_Cursors/                     # 15 款 .ani 游標、預覽圖與腳本安裝檔
-│   ├── *.ani
-│   ├── preview.gif                            # 即時速度動態預覽圖
-│   ├── preview.png                            # 深／淺背景與熱點靜態預覽圖
-│   ├── Setup.inf                              # UTF-16LE Unicode INF 安裝檔
-│   ├── 安裝游標.ps1                           # 免管理員一鍵安裝腳本
-│   ├── 還原預設游標.ps1                       # 一鍵還原 Windows 預設腳本
-│   └── 使用說明.txt
+├── FoldCat_HiRes_Cursors/                     # 大頭重疊版：15 款 .ani、預覽圖與腳本安裝檔
+├── FoldCat_HiRes_Cursors_Small/               # 小頭錯開版：15 款 .ani、預覽圖與腳本安裝檔
 └── foldcat_installer/                         # Rust 單檔 GUI 安裝器原始碼（零外部 crate）
-    ├── Cargo.toml
+    ├── Cargo.toml                             # 支援 `small` feature 切換雙版本
     ├── build.rs                               # 呼叫 Windows SDK rc.exe 內嵌圖示與 manifest
-    ├── assets/                                # app.ico、app.rc、app.manifest、預覽點陣素材
+    ├── assets/                                # 大頭版 app.ico、app.rc、app.manifest、預覽素材
+    ├── assets_small/                          # 小頭版 app.ico、app.rc、預覽素材
     └── src/main.rs
 ```
 
@@ -97,18 +108,29 @@
 
 ```powershell
 cd foldcat_installer
+
+# 大頭重疊版
 cargo build --release
 # 輸出：target\release\FoldCat_Cursors.exe
+
+# 小頭錯開版
+cargo build --release --features small
+# 輸出：target\release\FoldCat_Cursors.exe（可自行重新命名為 FoldCat_Cursors_Small.exe）
 ```
 
 ---
 
 ## 版本資訊
 
+### `v1.2.0`
+- 新增 **小頭錯開版** `FoldCat_HiRes_Cursors_Small/` 與 `FoldCat_Cursors_Small.exe`（使用獨立配置名稱與安裝目錄，可與大頭重疊版並存切換）。
+- `foldcat_installer` 新增 `small` Cargo feature，同一份原始碼可建置雙版本。
+- GitHub Release 同步提供大頭版與小頭版兩個單檔執行檔下載。
+
 ### `v1.1.0`
 - **超大貓頭重疊版排版**：讓箭頭與指示符號自然重疊於額頭／耳緣上，全部 15 款貓咪頭像大幅放大（`Arrow.ani` 由 `382 px` → `472 px`，佔 `512 px` 畫布約 92%，覆蓋率 `55.5%` → `69.8%`），在小尺寸與深／淺底色都更清楚醒目。
 - 微調 `Wait.ani` 汗滴位置至額側，避免貼近邊緣。
-- 更新 `preview.gif`（全影格 `palettegen` 保留紫色／粉紅／青綠／琥珀鮮豔色澤）、`preview.png` 與內嵌新版游標的 `FoldCat_Cursors.exe`（`1.1.0.0`）。
+- 更新 `preview.gif`、`preview.png` 與內嵌新版游標的 `FoldCat_Cursors.exe`。
 
 ### `v1.0.0`
 - 以 6 種摺耳貓表情製作 15 款 `128×128` 動態 `.ani` 游標，並放大貓咪頭像比例提升 `32px` / `64px` 辨識度。
